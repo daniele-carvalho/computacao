@@ -3,13 +3,18 @@ using namespace std ;
 
 class Contador {
     public:
-        int cont;
         Contador(void);
         void zerar(void);
         void incrementar(void);
         ~Contador(void);
-
+        int show(void);
+    private:
+        int cont;
 };
+
+int Contador::show(){
+    return cont;
+}
 
 Contador::Contador(){
     cont = 0;
@@ -33,6 +38,6 @@ int main(){
     for (int i=0;i<10;i++){
         c1->incrementar();
     }
-    cout<<c1->cont<<endl;
+    cout<<c1->show();
     delete c1;
 }
