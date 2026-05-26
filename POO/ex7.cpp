@@ -2,38 +2,44 @@
 #include <string>
 using namespace std;
 
-class FormaGeometrica{
-    public: 
-        FormaGeometrica(void);
-        virtual float getArea(void);
-        virtual ~FormaGeometrica(void);
-};
-
-FormaGeometrica::FormaGeometrica(){}
-
-float FormaGeometrica::getArea(){
-    cout<<"Metodo nao implementado nessa classe"<<endl;
-    return 0;
-}
-
-class Circulo:FormaGeometrica{
-    protected: 
-        int x;
-        int y;
-        float raio;
+class Pessoa{
+    private:
+        string nome;
+        int idade;
     public:
-        Circulo(int x, int y, float raio);
+        Pessoa(string nome, int idade);
+        void setNome(string nome);
+        void setIdade(int idade);
+        void getNome (void);
+        void getIdade(void);
+        ~Pessoa(void);
 };
 
-Circulo::Circulo(int x, int y, float raio){
-    this->x =x; this->y=y; this->raio=raio;
-}
-float Circulo::getArea(){
-    return (2*3.14159*raio);
+Pessoa::Pessoa(string nome, int idade){
+    this->nome = nome;
+    this->idade = idade;
 }
 
+void Pessoa::setNome(string nome){
+    this->nome = nome;
+}
+void Pessoa::setIdade(int idade){
+    this->idade=idade;
+}
+void Pessoa::getIdade(){
+    cout<<"Idade: "<<idade<<endl;
+}
+void Pessoa::getNome(){
+    cout<<"Nome: "<<nome<<endl;
+}
 
-
+Pessoa::~Pessoa(){
+    cout<<"Destruido"<<endl;
+}
 int main(){
-
+    Pessoa p("Dani", 20);
+    p.setNome("Daniele");
+    p.setIdade(21);
+    p.getNome();
+    p.getIdade();
 }
